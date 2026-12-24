@@ -25,6 +25,17 @@
 
     <div id="history-alert" class="alert d-none" role="alert"></div>
 
+    <div class="card card-body mb-3">
+      <div class="filter-row">
+        <input type="search" id="history-search" class="form-control" placeholder="Поиск по оборудованию или получателю..." aria-label="Поиск">
+        <select id="history-status-filter" class="form-select" aria-label="Статус операции">
+          <option value="all">Все операции</option>
+          <option value="issued">Выдано</option>
+          <option value="returned">Возвращено</option>
+        </select>
+      </div>
+    </div>
+
     <div class="card">
       <div class="table-responsive">
         <table class="table" id="history-table">
@@ -49,6 +60,8 @@
     <div class="container">Проект №8 · Система учёта выдачи оборудования</div>
   </footer>
 
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
   <script src="js/api.js"></script>
   <script src="js/history.js"></script>
 </body>
