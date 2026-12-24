@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
   <nav class="navbar">
     <div class="container">
       <a class="navbar-brand" href="index.html">📦 Учёт оборудования</a>
@@ -54,49 +53,13 @@
             </tr>
           </thead>
           <tbody id="equipment-tbody">
-            <tr data-id="1">
-              <td>1</td>
-              <td>Ноутбук Lenovo ThinkPad E14</td>
-              <td>INV-001</td>
-              <td>Ноутбуки</td>
-              <td><span class="badge badge-available">Свободно</span></td>
-              <td class="text-end text-nowrap">
-                <button class="btn btn-sm btn-outline-success btn-issue-equipment" data-id="1">Выдать</button>
-                <button class="btn btn-sm btn-outline-primary btn-edit-equipment" data-id="1">Редактировать</button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-equipment" data-id="1">Удалить</button>
-              </td>
-            </tr>
-            <tr data-id="2">
-              <td>2</td>
-              <td>Проектор Epson EB-FH06</td>
-              <td>INV-002</td>
-              <td>Проекторы</td>
-              <td><span class="badge badge-issued">Выдано</span></td>
-              <td class="text-end text-nowrap">
-                <button class="btn btn-sm btn-outline-secondary" disabled>Выдать</button>
-                <button class="btn btn-sm btn-outline-primary btn-edit-equipment" data-id="2">Редактировать</button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-equipment" data-id="2">Удалить</button>
-              </td>
-            </tr>
-            <tr data-id="3">
-              <td>3</td>
-              <td>Камера Canon EOS M50</td>
-              <td>INV-003</td>
-              <td>Фототехника</td>
-              <td><span class="badge badge-available">Свободно</span></td>
-              <td class="text-end text-nowrap">
-                <button class="btn btn-sm btn-outline-success btn-issue-equipment" data-id="3">Выдать</button>
-                <button class="btn btn-sm btn-outline-primary btn-edit-equipment" data-id="3">Редактировать</button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-equipment" data-id="3">Удалить</button>
-              </td>
-            </tr>
+            <tr><td colspan="6" class="text-muted">Загрузка...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </main>
 
-  <!-- Модальное окно добавления / редактирования -->
   <div class="modal-overlay d-none" id="equipmentModal">
     <div class="modal-box">
       <form id="equipment-form">
@@ -135,20 +98,7 @@
     <div class="container">Проект №8 · Система учёта выдачи оборудования</div>
   </footer>
 
-  <script>
-    // Простой показ/скрытие модалки (работает локально без сторонних библиотек)
-    const modal = document.getElementById("equipmentModal");
-    const openBtn = document.getElementById("btn-add-equipment");
-    const closeBtn = document.getElementById("btn-close-equipment-modal");
-    const cancelBtn = document.getElementById("btn-cancel-equipment-modal");
-
-    if (openBtn) openBtn.addEventListener("click", () => modal.classList.remove("d-none"));
-    if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.add("d-none"));
-    if (cancelBtn) cancelBtn.addEventListener("click", () => modal.classList.add("d-none"));
-    if (modal) modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("d-none");
-    });
-  </script>
+  <script src="js/api.js"></script>
   <script src="js/equipment.js"></script>
 </body>
 </html>
