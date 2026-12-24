@@ -1,4 +1,4 @@
-let recipientsCache = [];
+﻿let recipientsCache = [];
 
 function resetRecipientForm() {
   document.getElementById("recipient-id").value = "";
@@ -9,12 +9,18 @@ function resetRecipientForm() {
 
 function renderRecipientsTable() {
   const tbody = document.getElementById("recipients-tbody");
-  if (recipientsCache.length === 0) {
+  const query = document.getElementById("recipient-search").value.trim().toLowerCase();
+    const filtered = recipientsCache.filter(r =>
+      [r.full_name, r.group_name, r.phone].some(value =>
+        String(value ?? "").toLowerCase().includes(query)
+      )
+    );
+    if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" class="text-muted">Нет записей</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = recipientsCache
+  tbody.innerHTML = filtered
     .map(
       (r) => `
       <tr data-id="${r.id}">
@@ -48,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadRecipients();
 
   document.getElementById("btn-cancel-recipient").addEventListener("click", resetRecipientForm);
+    document.getElementById("recipient-search").addEventListener("input", renderRecipientsTable);
 
   document.getElementById("recipients-tbody").addEventListener("click", async (e) => {
     const editBtn = e.target.closest(".btn-edit-recipient");

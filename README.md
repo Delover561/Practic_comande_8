@@ -1,94 +1,120 @@
-# Practic_comande_8 — система учёта оборудования
+﻿# Practic_comande_8 — система учёта оборудования
 
-Командный проект сохранён: существующие HTML/CSS frontend-файлы не заменялись. Backend дополнен SQLite, SQLAlchemy 2.0, Pydantic и FastAPI.
+## Описание проекта
+
+Веб-приложение для учёта оборудования, выдаваемого сотрудникам и студентам во временное пользование.
+
+## Возможности
+
+- Добавление, редактирование и удаление оборудования.
+- Регистрация и редактирование получателей.
+- Выдача и возврат оборудования.
+- Защита от повторной выдачи.
+- Поиск по названию и инвентарному номеру.
+- Фильтрация по категории и статусу.
+- Поиск получателей.
+- Просмотр и фильтрация истории операций.
+- Отображение статистики.
+- Хранение данных в SQLite.
 
 ## Технологии
+
 - Python 3.10+
-- FastAPI и Uvicorn
-- SQLite
+- FastAPI
+- Uvicorn
 - SQLAlchemy 2.0
 - Pydantic 2
+- SQLite
+- HTML, CSS, JavaScript, Bootstrap
+- Git и GitHub
 
-## Структура backend
-```text
-backend/
-├── main.py
-├── database.py
-├── models.py
-├── schemas.py
-├── routers/
-│   ├── equipment.py
-│   ├── recipients.py
-│   ├── loans.py
-│   └── statistics.py
-└── services/
-    └── loan_service.py
-```
+## Структура проекта
 
-## Установка и запуск
-Из корня репозитория:
-```bash
-python -m venv .venv
-```
-Windows PowerShell:
+- backend/ — серверная часть.
+- backend/routers/ — маршруты API.
+- backend/services/ — бизнес-логика.
+- frontend/ — пользовательский интерфейс.
+- frontend/js/ — JavaScript и взаимодействие с API.
+- frontend/css/ — стили.
+- requirements.txt — зависимости.
+- TESTING.md — результаты тестирования.
+
+## Установка и запуск на Windows
+
+Клонирование репозитория:
+
 ```powershell
-.venv\Scripts\Activate.ps1
+git clone https://github.com/Delover561/Practic_comande_8.git
+cd Practic_comande_8
 ```
-macOS/Linux:
-```bash
-source .venv/bin/activate
-```
-Зависимости:
-```bash
-pip install -r requirements.txt
-```
-Запуск:
-```bash
-uvicorn backend.main:app --reload
-```
-Документация API: http://127.0.0.1:8000/docs
 
-SQLite-файл `equipment.db` создаётся при первом запуске в текущей рабочей директории.
+Создание виртуального окружения и установка зависимостей:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Запуск Backend в первом терминале:
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
+
+Запуск Frontend во втором терминале из корня проекта:
+
+```powershell
+.\venv\Scripts\python.exe -m http.server 5500 --directory frontend
+```
+
+## Адреса приложения
+
+- Интерфейс: http://127.0.0.1:5500/index.html
+- Backend: http://127.0.0.1:8000
+- Swagger UI: http://127.0.0.1:8000/docs
+
+## База данных
+
+Файл equipment.db создаётся автоматически при первом запуске Backend.
+
+Основные таблицы:
+
+- equipment — оборудование.
+- recipients — получатели.
+- loans — выдачи и возвраты.
 
 ## API
-### Оборудование
-- `POST /equipment`
-- `GET /equipment`
-- `GET /equipment/{equipment_id}`
-- `PATCH /equipment/{equipment_id}`
-- `DELETE /equipment/{equipment_id}`
 
-### Получатели
-- `POST /recipients`
-- `GET /recipients`
-- `GET /recipients/{recipient_id}`
-- `PATCH /recipients/{recipient_id}`
-- `DELETE /recipients/{recipient_id}`
-
-### Выдачи
-- `POST /loans`
-- `PATCH /loans/{loan_id}/return`
-- `GET /loans`
-- `GET /loans/active`
-
-### Статистика
-- `GET /statistics`
-
-Ответ `/statistics` включает `total_equipment`, `available_equipment`, `issued_equipment`, `total_recipients`, `total_loans`, `overdue_active_loans`. Первые четыре поля согласованы с `frontend/js/statistics.js`.
+| Метод | Маршрут | Назначение |
+|---|---|---|
+| GET | /equipment | Список оборудования |
+| POST | /equipment | Добавление оборудования |
+| GET | /equipment/{equipment_id} | Получение оборудования |
+| PATCH | /equipment/{equipment_id} | Редактирование оборудования |
+| DELETE | /equipment/{equipment_id} | Удаление оборудования |
+| GET | /recipients | Список получателей |
+| POST | /recipients | Добавление получателя |
+| GET | /recipients/{recipient_id} | Получение получателя |
+| PATCH | /recipients/{recipient_id} | Редактирование получателя |
+| DELETE | /recipients/{recipient_id} | Удаление получателя |
+| GET | /loans | История выдач |
+| GET | /loans/active | Активные выдачи |
+| POST | /loans | Выдача оборудования |
+| PATCH | /loans/{loan_id}/return | Возврат оборудования |
+| GET | /statistics | Статистика |
+| GET | /health | Проверка работы сервера |
 
 ## Бизнес-правила
-- `returned_at IS NULL` означает активную выдачу.
-- Уникальный частичный индекс `uq_active_equipment` запрещает две незакрытые выдачи одного предмета.
-- Возврат закрывает запись заполнением `returned_at`, история не удаляется.
-- Оборудование и получателя нельзя удалить при наличии истории выдач.
-- SQLite foreign keys включены через `PRAGMA foreign_keys=ON`.
-- Статус оборудования вычисляется по наличию активной выдачи.
 
-## Перед сдачей
-1. Запустить backend.
-2. Проверить маршруты в Swagger UI.
-3. Проверить повторную выдачу (ожидается HTTP 409).
-4. Проверить возврат и сохранение истории.
-5. Согласовать API с frontend-командой.
+- Один предмет не может иметь две активные выдачи.
+- При возврате сохраняется история операции.
+- Нельзя удалить оборудование или получателя с историей выдач.
+- Статус оборудования определяется наличием активной выдачи.
+- В базе данных включён контроль внешних ключей.
 
-Примечание: исходный архив содержит HTML/CSS страницы frontend, но в нём отсутствуют несколько подключённых JavaScript-файлов (`equipment.js`, `recipients.js`, `loans.js`, `history.js`). Их реализация — отдельная задача интеграции frontend.
+## Тестирование
+
+Проведено ручное функциональное тестирование.
+Результаты представлены в файле TESTING.md.
+
+Проект разработан командой в рамках учебной практики.
