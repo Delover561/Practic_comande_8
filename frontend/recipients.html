@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
   <nav class="navbar">
     <div class="container">
       <a class="navbar-brand" href="index.html">📦 Учёт оборудования</a>
@@ -33,15 +32,15 @@
           <input type="hidden" id="recipient-id">
           <div class="form-group">
             <label for="recipient-full-name" class="form-label">ФИО</label>
-            <input type="text" id="recipient-full-name" class="form-control" placeholder="Иванов Иван Иванович" required>
+            <input type="text" id="recipient-full-name" class="form-control" required>
           </div>
           <div class="form-group">
             <label for="recipient-group" class="form-label">Группа / подразделение</label>
-            <input type="text" id="recipient-group" class="form-control" placeholder="ИС-21" required>
+            <input type="text" id="recipient-group" class="form-control">
           </div>
           <div class="form-group">
             <label for="recipient-phone" class="form-label">Телефон</label>
-            <input type="tel" id="recipient-phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+            <input type="tel" id="recipient-phone" class="form-control">
           </div>
           <div class="btn-group-inline">
             <button type="submit" id="btn-save-recipient" class="btn btn-primary">Сохранить</button>
@@ -63,24 +62,7 @@
               </tr>
             </thead>
             <tbody id="recipients-tbody">
-              <tr data-id="1">
-                <td>1</td>
-                <td>Петров Алексей Сергеевич</td>
-                <td>ПИ-31</td>
-                <td>+7 (900) 111-22-33</td>
-                <td class="text-end">
-                  <button class="btn btn-sm btn-outline-primary btn-edit-recipient" data-id="1">Редактировать</button>
-                </td>
-              </tr>
-              <tr data-id="2">
-                <td>2</td>
-                <td>Смирнова Мария Ивановна</td>
-                <td>Кафедра ИТ</td>
-                <td>+7 (900) 444-55-66</td>
-                <td class="text-end">
-                  <button class="btn btn-sm btn-outline-primary btn-edit-recipient" data-id="2">Редактировать</button>
-                </td>
-              </tr>
+              <tr><td colspan="5" class="text-muted">Загрузка...</td></tr>
             </tbody>
           </table>
         </div>
@@ -92,6 +74,7 @@
     <div class="container">Проект №8 · Система учёта выдачи оборудования</div>
   </footer>
 
+  <script src="js/api.js"></script>
   <script src="js/recipients.js"></script>
 </body>
 </html>
