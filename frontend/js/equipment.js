@@ -1,4 +1,4 @@
-let equipmentCache = [];
+﻿let equipmentCache = [];
 
 function getEquipmentModal() {
   return document.getElementById("equipmentModal");
@@ -27,12 +27,14 @@ function renderEquipmentTable() {
   const statusFilter = document.getElementById("equipment-status-filter").value;
 
   const filtered = equipmentCache.filter((item) => {
-    const matchesName = !query || item.name.toLowerCase().includes(query);
+    const matchesName = !query || [item.name, item.inventory_number].some(value => String(value ?? "").toLowerCase().includes(query));
     const matchesStatus =
       statusFilter === "all" ||
       (statusFilter === "issued" && item.is_issued) ||
       (statusFilter === "available" && !item.is_issued);
-    return matchesName && matchesStatus;
+    const category = document.getElementById("equipment-category-filter").value;
+    const matchesCategory = category === "all" || item.category === category;
+    return matchesName && matchesStatus && matchesCategory;
   });
 
   if (filtered.length === 0) {
@@ -70,6 +72,12 @@ function renderEquipmentTable() {
 async function loadEquipment() {
   try {
     equipmentCache = await apiRequest("/equipment");
+    const select = document.getElementById("equipment-category-filter");
+    const previous = select.value;
+    const categories = [...new Set(equipmentCache.map(item => item.category).filter(Boolean))].sort();
+    select.replaceChildren(new Option("Все категории", "all"));
+    categories.forEach(category => select.add(new Option(category, category)));
+    select.value = categories.includes(previous) ? previous : "all";
     hideAlert("equipment-alert");
     renderEquipmentTable();
   } catch (error) {
@@ -91,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("equipment-search").addEventListener("input", renderEquipmentTable);
   document.getElementById("equipment-status-filter").addEventListener("change", renderEquipmentTable);
+    document.getElementById("equipment-category-filter").addEventListener("change", renderEquipmentTable);
 
   document.getElementById("equipment-tbody").addEventListener("click", async (e) => {
     const editBtn = e.target.closest(".btn-edit-equipment");
