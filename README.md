@@ -55,23 +55,27 @@ python -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Запуск Backend в первом терминале:
+Запуск приложения одной командой из корня проекта:
 
 ```powershell
-.\venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+.\venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Запуск Frontend во втором терминале из корня проекта:
+FastAPI автоматически обслуживает фронтенд и API.
+Отдельный запуск фронтенда не требуется.
+Активация виртуального окружения не требуется.
 
-```powershell
-.\venv\Scripts\python.exe -m http.server 5500 --directory frontend
-```
+Для остановки приложения нажмите Ctrl+C.
 
 ## Адреса приложения
 
-- Интерфейс: http://127.0.0.1:5500/index.html
-- Backend: http://127.0.0.1:8000
+- Интерфейс: http://127.0.0.1:8000
 - Swagger UI: http://127.0.0.1:8000/docs
+- Проверка сервера: http://127.0.0.1:8000/health
+
+Приложение предназначено для локального использования.
+VPN и публичные туннели не требуются.
+
 
 ## База данных
 

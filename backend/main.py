@@ -1,5 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import Base, engine
 from backend import models  # noqa: F401 - регистрирует модели в metadata
@@ -32,8 +35,17 @@ app.include_router(statistics.router)
 
 @app.get("/")
 def home():
-    return {"message": "Система учёта оборудования работает!", "docs": "/docs"}
+    return RedirectResponse(url="/app/")
 
 @app.get("/health")
 def health_check():
     return {"status": "OK"}
+
+# Frontend
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+app.mount(
+    "/app",
+    StaticFiles(directory=str(FRONTEND_DIR), html=True),
+    name="frontend",
+)
